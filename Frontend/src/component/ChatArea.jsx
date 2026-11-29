@@ -1,9 +1,11 @@
-import React from 'react'
+import React from "react";
 
 const ChatArea = () => {
   return (
-    <div>ChatArea</div>
-  )
-}
+    <section className="flex min-w-0 flex-1 flex-col overflow-hidden">
+      ChatArea
+    </section>
+  );
+};
 
-export default ChatArea
+export default ChatArea;

@@ -6,15 +6,16 @@ import { FcGoogle } from "react-icons/fc";
 import { auth, googleProvider } from "../../utils/firebase";
 import api from "../../utils/axios";
 import { useDispatch, useSelector } from "react-redux";
-import { setUsedata } from './../redux/userSlice';
+import { setUsedata } from "./../redux/userSlice";
+
 import SideBar from "../component/SideBar";
 import ChatArea from "../component/ChatArea";
 import Artifact from "../component/Artifact";
 
 const Home = () => {
-
   const { userData } = useSelector((state) => state.user);
   const dispatch = useDispatch();
+
   // Backend authentication
   const handleLogin = async (token) => {
     try {
@@ -35,7 +36,6 @@ const Home = () => {
   const googleLogin = async () => {
     try {
       const result = await signInWithPopup(auth, googleProvider);
-
       const token = await result.user.getIdToken();
 
       console.log("Firebase token generated");
@@ -43,7 +43,6 @@ const Home = () => {
       await handleLogin(token);
 
       console.log("Google user:", result.user);
-
     } catch (error) {
       console.error(
         "Google login failed:",
@@ -53,31 +52,33 @@ const Home = () => {
   };
 
   return (
-    <main className="relative isolate min-h-dvh w-full overflow-x-hidden bg-black text-white lg:grid lg:grid-cols-2">
-
+    <main
+      className={`relative isolate w-full overflow-x-hidden bg-black text-white ${
+        userData
+          ? "h-dvh overflow-hidden"
+          : "min-h-dvh lg:grid lg:grid-cols-2"
+      }`}
+    >
       {/* FULL PAGE DARK BACKDROP */}
       <div className="pointer-events-none fixed inset-0 -z-10 bg-black/60 backdrop-blur" />
 
       {/* BACKGROUND GLOW EFFECTS */}
-      <div className="pointer-events-none fixed -left-40 top-1/4 -z-10 h-96 w-96 rounded-full bg-violet-600/10 blur-[140px]" />
+      <div className="pointer-events-none fixed -right-40 bottom-0 h-96 w-96 -z-10 bg-purple-600/8 blur-[140px]" />
 
-      <div className="pointer-events-none fixed -right-40 bottom-0 -z-10 h-96 w-96 rounded-full bg-purple-600/8 blur-[140px]" />
-
-      {/* AI WORKSPACE */}
+      {/* AUTHENTICATED AI WORKSPACE */}
       {userData && (
-        <div className="grid h-dvh w-full grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)_360px]">
+        <div className="relative z-10 flex h-dvh w-full min-w-0 ">
           <SideBar />
           <ChatArea />
           <Artifact />
         </div>
       )}
 
-      
       {/* LEFT SECTION - DESKTOP */}
       {!userData && (
         <section className="relative hidden min-h-dvh flex-col justify-between overflow-hidden border-r border-white/6 bg-[#0d0e14]/80 p-10 lg:flex xl:p-16">
 
-          <div className="absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-violet-600/10 blur-[120px]" />
+          <div className="absolute -left-32 top-1/4 h-96 w-96 bg-violet-600/10 blur-[120px]" />
 
           {/* BRAND */}
           <div className="relative flex items-center gap-3">
@@ -89,7 +90,6 @@ const Home = () => {
               AGENVYR
             </span>
           </div>
-
 
           {/* HERO CONTENT */}
           <div className="relative max-w-xl space-y-6">
@@ -127,15 +127,12 @@ const Home = () => {
             </div>
           </div>
 
-
           {/* DESKTOP FOOTER */}
           <p className="relative text-xs text-slate-600">
             © 2026 AGENVYR. All rights reserved.
           </p>
-
         </section>
       )}
-
 
       {/* RIGHT SECTION - LOGIN */}
       {!userData && (
@@ -154,7 +151,6 @@ const Home = () => {
 
             </div>
 
-
             {/* LOGIN CARD */}
             <div className="rounded-3xl border border-white/8 bg-[#13141b]/95 p-6 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-9">
 
@@ -167,7 +163,6 @@ const Home = () => {
 
                 </div>
 
-
                 {/* HEADING */}
                 <h2 className="text-2xl font-bold tracking-tight">
                   Welcome to AGENVYR
@@ -176,7 +171,6 @@ const Home = () => {
                 <p className="mt-2 text-sm leading-6 text-slate-400">
                   Sign in to your account to get started.
                 </p>
-
 
                 {/* GOOGLE LOGIN BUTTON */}
                 <button
@@ -191,14 +185,12 @@ const Home = () => {
 
                 </button>
 
-
                 {/* AUTH INFO */}
                 <p className="mt-3 text-xs text-slate-500">
                   Secure authentication powered by Google
                 </p>
 
               </div>
-
 
               {/* FOOTER */}
               <div className="mt-8 border-t border-white/8 pt-5 text-center">
@@ -229,17 +221,14 @@ const Home = () => {
 
             </div>
 
-
             {/* MOBILE FOOTER */}
             <p className="mt-6 text-center text-xs text-slate-600 lg:hidden">
               © 2026 AGENVYR. All rights reserved.
             </p>
 
           </div>
-
         </section>
       )}
-
     </main>
   );
 };
