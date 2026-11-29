@@ -21,7 +21,7 @@ export const getLLMModel = (agent) => {
         case "searchAgent":
             return groq;
         case "codingAgent":
-            return gemini;    
+            return googleGenAI;    
         default:
             return groq;
     }
