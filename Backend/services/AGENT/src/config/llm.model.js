@@ -12,3 +12,18 @@ const googleGenAI = new ChatGoogleGenerativeAI({
          temperature: 0,
 });
 
+
+
+export const getLLMModel = (agent) => {
+    switch (agent) {
+        case "chatAgent":
+            return groq;
+        case "searchAgent":
+            return groq;
+        case "codingAgent":
+            return gemini;    
+        default:
+            return groq;
+    }
+};
+
