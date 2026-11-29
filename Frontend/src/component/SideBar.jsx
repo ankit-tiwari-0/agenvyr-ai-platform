@@ -13,6 +13,8 @@ import {
 } from "react-icons/hi2";
 
 const SideBar = () => {
+
+    
   return (
     <aside className="fixed inset-y-0 left-0 z-50 flex h-dvh w-[270px] shrink-0 flex-col border-r border-white/6 bg-[#0d0f14] lg:static">
 
