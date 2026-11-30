@@ -14,27 +14,31 @@ import {
 } from "react-icons/hi2";
 import { setConversations } from "../redux/conversationSlice";
 import { addConversation } from "../redux/conversationSlice";
+import { setselectedConversation } from "../redux/conversationSlice";
+import { useSelector } from "react-redux";
 import { getConversion } from "../feature/getConversion";
 import { createConversion } from "../feature/Createconversion.js";
 
 
 const SideBar = () => {
-   
+
   const dispatch = useDispatch();
- useEffect(() => {
-  const getconv = async () => {
-    const data = await getConversion();
+  const { conversations, selectedConversation } = useSelector((state) => state.conversation);
+  useEffect(() => {
+    const getconv = async () => {
+      const data = await getConversion();
 
-    console.log("API response:", data);
+      console.log("API response:", data);
 
-    dispatch(setConversations(data.getCreateConversations));
-  };
+      dispatch(setConversations(data.getCreateConversations));
+    };
 
-  getconv();
-}, []);
+    getconv();
+  }, []);
   const handleCreateConversation = async () => {
     const data = await createConversion();
     dispatch(addConversation(data));
+     dispatch(setselectedConversation(data));
   };
 
   return (
@@ -132,34 +136,39 @@ const SideBar = () => {
 
         </div>
 
+
         {/* RECENT CHATS */}
         <div className="mt-6 flex-1 overflow-y-auto px-3">
 
-          <p className="mb-3 px-2 text-[11px] font-medium uppercase tracking-[0.15em] text-slate-600">
-            Recent
-          </p>
+          {conversations.length === 0 ? (
+            <div className="px-5 pt-4 pb-1 text-[10.5px] font-semibold uppercase tracking-widest text-slate-600">
+              No Recent Conversations
+            </div>
+          ) : (
+            <div className="px-5 pt-4 pb-1 text-[10.5px] font-semibold uppercase tracking-widest text-slate-600">
+              Recents
+            </div>
+          )}
+      <div className="flex-1 overflow-y-auto hide-scrollbar px-2 py-2">
+  {conversations.map((conv, i) => {
+    const isActive = selectedConversation?._id === conv?._id;
 
-          <div className="space-y-1">
-
-            <button
-              className="w-full truncate rounded-lg px-3 py-2 text-left text-sm text-slate-400 transition hover:bg-white/5 hover:text-slate-200"
-            >
-              Building an AI Agent
-            </button>
-
-            <button
-              className="w-full truncate rounded-lg px-3 py-2 text-left text-sm text-slate-400 transition hover:bg-white/5 hover:text-slate-200"
-            >
-              React Authentication
-            </button>
-
-            <button
-              className="w-full truncate rounded-lg px-3 py-2 text-left text-sm text-slate-400 transition hover:bg-white/5 hover:text-slate-200"
-            >
-              MongoDB Architecture
-            </button>
-
-          </div>
+    return (
+      <button
+        key={conv._id || i}
+        onClick={() => dispatch(setselectedConversation(conv))}
+        className={`w-full truncate rounded-lg px-3 py-2 text-left text-sm transition ${
+          isActive
+            ? "bg-indigo-500/10 border border-indigo-500/20 text-indigo-300"
+            : "border border-transparent text-slate-400 hover:bg-white/5 hover:text-slate-200"
+        }`}
+      >
+        {conv.title || "New Chat"}
+      </button>
+    );
+  })}
+</div>
+        
 
         </div>
 
