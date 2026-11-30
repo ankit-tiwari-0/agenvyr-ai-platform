@@ -1,4 +1,5 @@
-import React from "react";
+import React, { use, useEffect } from "react";
+import { useDispatch } from "react-redux";
 import {
   HiOutlinePlus,
   HiOutlineMagnifyingGlass,
@@ -11,10 +12,31 @@ import {
   HiOutlineQuestionMarkCircle,
   HiOutlineEllipsisHorizontal,
 } from "react-icons/hi2";
+import { setConversations } from "../redux/conversationSlice";
+import { addConversation } from "../redux/conversationSlice";
+import { getConversion } from "../feature/getConversion";
+import { createConversion } from "../feature/Createconversion.js";
+
 
 const SideBar = () => {
+   
+  const dispatch = useDispatch();
+ useEffect(() => {
+  const getconv = async () => {
+    const data = await getConversion();
 
-    
+    console.log("API response:", data);
+
+    dispatch(setConversations(data.getCreateConversations));
+  };
+
+  getconv();
+}, []);
+  const handleCreateConversation = async () => {
+    const data = await createConversion();
+    dispatch(addConversation(data));
+  };
+
   return (
     <aside className="fixed inset-y-0 left-0 z-50 flex h-dvh w-[270px] shrink-0 flex-col border-r border-white/6 bg-[#0d0f14] lg:static">
 
@@ -53,6 +75,7 @@ const SideBar = () => {
           {/* NEW CHAT */}
           <button
             className="flex w-full items-center gap-3 rounded-xl border border-violet-400/15 bg-violet-400/8 px-3 py-2.5 text-sm font-medium text-violet-300 transition hover:border-violet-400/30 hover:bg-violet-400/12"
+            onClick={handleCreateConversation}
           >
             <HiOutlinePlus className="h-5 w-5" />
             New chat
