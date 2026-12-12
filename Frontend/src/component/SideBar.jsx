@@ -192,7 +192,7 @@ const SideBar = () => {
           </button>
 
           {/* USER PROFILE */}
-          <div className="mt-2 flex items-center gap-3 rounded-xl border border-white/6 bg-white/[0.02] p-3">
+          <div className="mt-2 flex items-center gap-3 rounded-xl border border-white/6 bg-white/[0.02] p-3 hover:bg-white/10">
 
             {userData ? (
               <>
@@ -220,11 +220,11 @@ const SideBar = () => {
 
                   <span className="text-xs text-slate-500">
                     Free plan
-                    // update plane letar
                   </span>
                 </div>
 
-                <HiOutlineEllipsisHorizontal className="h-5 w-5 text-slate-500" />
+
+                {/* <HiOutlineEllipsisHorizontal className="h-5 w-5 text-slate-500" /> */}
               </>
             ) : (
               <span className="text-sm text-slate-400">Not logged in</span>
