@@ -9,7 +9,7 @@ export const createConversation = async (req, res) => {
                 message: "Unauthorized"
             });
         }
-        console.log("userID", userId);
+        // console.log("userID", userId);
         const conversation = await Conversation.create({
             userId: userId,
         });
@@ -25,7 +25,7 @@ export const createConversation = async (req, res) => {
 export const getConversations = async (req, res) => {
     try {
         const userId = req.headers["x-user-id"];
-        console.log("userID", userId);
+        // console.log("userID", userId);
         const conversation = await Conversation.find({
             userId: userId,
         }).sort({ updatedAt: -1 });
