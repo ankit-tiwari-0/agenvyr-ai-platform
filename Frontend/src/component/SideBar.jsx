@@ -1,4 +1,4 @@
-import React, { use, useEffect } from "react";
+import React, { use, useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import {
   HiOutlinePlus,
@@ -11,6 +11,7 @@ import {
   HiOutlineCog6Tooth,
   HiOutlineQuestionMarkCircle,
   HiOutlineEllipsisHorizontal,
+  HiOutlineUserCircle
 } from "react-icons/hi2";
 import { setConversations } from "../redux/conversationSlice";
 import { addConversation } from "../redux/conversationSlice";
@@ -23,7 +24,9 @@ import { createConversion } from "../feature/Createconversion.js";
 const SideBar = () => {
 
   const dispatch = useDispatch();
+  const [imageError, setImageError] = useState(false);
   const { conversations, selectedConversation } = useSelector((state) => state.conversation);
+  const userData = useSelector((state) => state.user.userData?.user);
   useEffect(() => {
     const getconv = async () => {
       const data = await getConversion();
@@ -38,7 +41,7 @@ const SideBar = () => {
   const handleCreateConversation = async () => {
     const data = await createConversion();
     dispatch(addConversation(data));
-     dispatch(setselectedConversation(data));
+    dispatch(setselectedConversation(data));
   };
 
   return (
@@ -149,26 +152,25 @@ const SideBar = () => {
               Recents
             </div>
           )}
-      <div className="flex-1 overflow-y-auto hide-scrollbar px-2 py-2">
-  {conversations.map((conv, i) => {
-    const isActive = selectedConversation?._id === conv?._id;
+          <div className="flex-1 overflow-y-auto hide-scrollbar px-2 py-2">
+            {conversations.map((conv, i) => {
+              const isActive = selectedConversation?._id === conv?._id;
 
-    return (
-      <button
-        key={conv._id || i}
-        onClick={() => dispatch(setselectedConversation(conv))}
-        className={`w-full truncate rounded-lg px-3 py-2 text-left text-sm transition ${
-          isActive
-            ? "bg-indigo-500/10 border border-indigo-500/20 text-indigo-300"
-            : "border border-transparent text-slate-400 hover:bg-white/5 hover:text-slate-200"
-        }`}
-      >
-        {conv.title || "New Chat"}
-      </button>
-    );
-  })}
-</div>
-        
+              return (
+                <button
+                  key={conv._id || i}
+                  onClick={() => dispatch(setselectedConversation(conv))}
+                  className={`w-full truncate rounded-lg px-3 py-2 text-left text-sm transition ${isActive
+                    ? "bg-indigo-500/10 border border-indigo-500/20 text-indigo-300"
+                    : "border border-transparent text-slate-400 hover:bg-white/5 hover:text-slate-200"
+                    }`}
+                >
+                  {conv.title || "New Chat"}
+                </button>
+              );
+            })}
+          </div>
+
 
         </div>
 
@@ -192,23 +194,44 @@ const SideBar = () => {
           {/* USER PROFILE */}
           <div className="mt-2 flex items-center gap-3 rounded-xl border border-white/6 bg-white/[0.02] p-3">
 
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-violet-400/10 text-sm font-semibold text-violet-300">
-              A
-            </div>
+            {userData ? (
+              <>
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-violet-400/10 text-sm font-semibold text-violet-300">
+                  {userData?.avatar && !imageError ? (
+                    <img
+                      src={userData.avatar}
+                      alt="User"
+                      referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        console.log("Avatar loading failed:", e.currentTarget.src);
+                        setImageError(true);
+                      }}
+                      className="h-full w-full rounded-full object-cover"
+                    />
+                  ) : (
+                    <HiOutlineUserCircle className="h-7 w-7" />
+                  )}
+                </div>
 
-            <div className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate text-sm font-medium text-slate-200">
-                Account
-              </span>
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <span className="truncate text-sm font-medium text-slate-200">
+                    {userData?.name || "User"}
+                  </span>
 
-              <span className="text-xs text-slate-500">
-                Free plan
-              </span>
-            </div>
+                  <span className="text-xs text-slate-500">
+                    Free plan
+                    // update plane letar
+                  </span>
+                </div>
 
-            <HiOutlineEllipsisHorizontal className="h-5 w-5 text-slate-500" />
+                <HiOutlineEllipsisHorizontal className="h-5 w-5 text-slate-500" />
+              </>
+            ) : (
+              <span className="text-sm text-slate-400">Not logged in</span>
+            )}
 
           </div>
+
 
         </div>
 
@@ -218,5 +241,3 @@ const SideBar = () => {
 };
 
 export default SideBar;
-
-6;27
