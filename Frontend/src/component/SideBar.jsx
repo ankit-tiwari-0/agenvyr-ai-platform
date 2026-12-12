@@ -11,7 +11,8 @@ import {
   HiOutlineCog6Tooth,
   HiOutlineQuestionMarkCircle,
   HiOutlineEllipsisHorizontal,
-  HiOutlineUserCircle
+  HiOutlineUserCircle,
+  HiOutlineArrowRightOnRectangle
 } from "react-icons/hi2";
 import { setConversations } from "../redux/conversationSlice";
 import { addConversation } from "../redux/conversationSlice";
@@ -19,6 +20,9 @@ import { setselectedConversation } from "../redux/conversationSlice";
 import { useSelector } from "react-redux";
 import { getConversion } from "../feature/getConversion";
 import { createConversion } from "../feature/Createconversion.js";
+import logout from "../feature/logout.js";
+import { setUsedata } from "../redux/userSlice.js";
+import toast from "react-hot-toast";
 
 
 const SideBar = () => {
@@ -37,13 +41,24 @@ const SideBar = () => {
     };
 
     getconv();
-  }, []);
+  }, [userData?._id]);
   const handleCreateConversation = async () => {
     const data = await createConversion();
     dispatch(addConversation(data));
     dispatch(setselectedConversation(data));
   };
 
+  const handleLogout = async () => {
+  try {
+    await logout();
+
+    dispatch(setUsedata(null));
+
+    toast.success("Logged out successfully!");
+  } catch (error) {
+    toast.error("Logout failed. Please try again.");
+  }
+};
   return (
     <aside className="fixed inset-y-0 left-0 z-50 flex h-dvh w-[270px] shrink-0 flex-col border-r border-white/6 bg-[#0d0f14] lg:static">
 
@@ -222,7 +237,14 @@ const SideBar = () => {
                     Free plan
                   </span>
                 </div>
-
+                <button
+                  onClick={handleLogout}
+                  title="Logout"
+                  aria-label="Logout"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-transparent text-slate-500 transition-all duration-200 hover:border-red-500/20 hover:bg-red-500/10 hover:text-red-400 active:scale-95"
+                >
+                  <HiOutlineArrowRightOnRectangle size={18} />
+                </button>
 
                 {/* <HiOutlineEllipsisHorizontal className="h-5 w-5 text-slate-500" /> */}
               </>

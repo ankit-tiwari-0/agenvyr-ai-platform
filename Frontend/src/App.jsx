@@ -3,6 +3,7 @@ import Home from './pages/Home'
 import getCurrentUser from './feature/getCurrentUser'
 import { useDispatch } from 'react-redux'
 import { setUsedata } from './redux/userSlice'
+import { Toaster } from "react-hot-toast";
 
 const App = () => {
   const dispatch = useDispatch()
@@ -17,6 +18,7 @@ const App = () => {
   return (
     <>
     <Home />
+     <Toaster position="top-right" />
     </>
   )
 }

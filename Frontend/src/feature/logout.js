@@ -1,13 +1,13 @@
-import React from 'react'
-import api from '../../utils/axios';
+import api from "../../utils/axios";
 
 const logout = async () => {
   try {
-    const {data}= await api.get("/auth/logout");
+    const { data } = await api.get("/auth/logout");
+    return data;
   } catch (error) {
-    console.log(error);
-    
+    console.error("Logout failed:", error.response?.data || error.message);
+    throw error;
   }
-}
+};
 
-export default logout
+export default logout;
