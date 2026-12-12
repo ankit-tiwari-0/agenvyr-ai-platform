@@ -7,11 +7,11 @@ import {
   HiOutlineCube,
   HiOutlineCodeBracket,
   HiOutlineDocumentText,
-  HiOutlineBars3, 
   HiOutlineClock,
   HiOutlineCog6Tooth,
   HiOutlineQuestionMarkCircle,
   HiOutlineEllipsisHorizontal,
+  HiOutlinePencilSquare,
   HiOutlineUserCircle,
   HiOutlineArrowRightOnRectangle
 } from "react-icons/hi2";
@@ -93,7 +93,7 @@ if (collapsed) {
           title="New Chat"
           className="flex h-9 w-9 items-center justify-center rounded-lg text-violet-300 transition hover:bg-violet-400/10"
         >
-          <HiOutlinePlus size={21} />
+          <HiOutlinePencilSquare size={21} />
         </button>
 
         <button
@@ -131,8 +131,7 @@ if (collapsed) {
       </div> */}
 
       {/* RECENT CONVERSATIONS */}
-      <div className="mt-5 flex min-h-0 w-full flex-1 flex-col items-center gap-2 overflow-y-auto hide-scrollbar">
-
+<div className="mt-5 flex max-h-33 w-full flex-col items-center gap-2 overflow-y-auto hide-scrollbar">
         {conversations.map((conv, i) => (
           <button
             key={conv._id || i}
@@ -195,7 +194,7 @@ if (collapsed) {
 
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-50 flex h-dvh w-[270px] shrink-0 flex-col border-r border-white/6 bg-[#0d0f14] lg:static">
+    <aside className="fixed inset-y-0 left-0 z-50 flex h-dvh w-67.5 shrink-0 flex-col border-r border-white/6 bg-[#0d0f14] lg:static">
 
       {/* SIDEBAR CONTENT */}
       <div className="flex h-full flex-col">
