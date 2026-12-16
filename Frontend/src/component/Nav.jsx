@@ -11,10 +11,9 @@ function Nav() {
   const selectedConversation = useSelector(
     (state) => state.conversation.selectedConversation
   );
-  const message = useSelector((state) => state.message.message);
 
   return (
-    <nav className="flex h-14 w-full items-center justify-between gap-3 rounded-b-lg border-b border-white/6 bg-[#0c0d10] px-5 ">
+    <nav className="flex h-14 w-full items-center justify-between gap-3 border-b border-white/6 bg-[#0d0f14] px-5">
 
       {/* LEFT SECTION */}
       <div className="flex min-w-0 items-center gap-3">
