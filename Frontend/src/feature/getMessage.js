@@ -1,0 +1,15 @@
+import React from "react";
+import api from "../../utils/axios";
+
+async function getMessage(id) {
+    try {
+
+        const {data} = await api.get(`/chat/getMessage/${id}`);  
+        return data;
+    } catch (error) {
+        console.log(error);
+        return []
+    }
+}
+
+export default getMessage;

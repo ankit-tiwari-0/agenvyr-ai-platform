@@ -5,12 +5,13 @@ import ChatInpute from "./ChatInpute";
 
 const ChatArea = () => {
   return (
-    <section className="flex min-w-0 flex-1 flex-col overflow-hidden">
+    <div className="flex-1 flex flex-col">
+
       <Nav />
       <MessageList />
       <ChatInpute />
       
-    </section>
+    </div>
   );
 };
 
