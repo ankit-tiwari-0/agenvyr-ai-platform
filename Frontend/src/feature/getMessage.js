@@ -4,7 +4,7 @@ import api from "../../utils/axios";
 async function getMessage(id) {
     try {
 
-        const {data} = await api.get(`/chat/getMessage/${id}`);  
+        const {data} = await api.get(`/chat/get-message/${id}`);  
         return data;
     } catch (error) {
         console.log(error);

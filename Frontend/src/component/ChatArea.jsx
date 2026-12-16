@@ -17,7 +17,7 @@ const ChatArea = () => {
         dispatch(setMessages(data));
       }
     };
-
+    getMesg();
   }, [selectedConversation]);
 
   return (
