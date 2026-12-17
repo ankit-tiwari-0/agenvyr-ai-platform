@@ -74,7 +74,7 @@ export const getMessage = async (req, res) => {
        const { conversationId } = req.params;
         const message = await Message.find({
             conversationId
-        }).sort({ createdAt: 1 });
+        })
         return res.status(200).json({ message: "Message fetched successfully", getmsg: message });
     } catch (error) {
         console.error("Error fetching message:", error);

@@ -10,15 +10,17 @@ const ChatArea = () => {
 
   const {selectedConversation} = useSelector((state) => state.conversation);
   const dispatch = useDispatch();
-  useEffect(() => {
+ useEffect(() => {
     const getMesg = async () => {
-      if (selectedConversation) {
-        const { data } = await getMessage(selectedConversation._id);
-        dispatch(setMessages(data));
+      if (selectedConversation?._id) {
+        const data = await getMessage(selectedConversation._id);
+        dispatch(setMessages(data?.getmsg || []));
+      } else {
+        dispatch(setMessages([]));
       }
     };
     getMesg();
-  }, [selectedConversation]);
+  }, [selectedConversation?._id, dispatch]);
 
   return (
     <div className="flex-1 flex flex-col">

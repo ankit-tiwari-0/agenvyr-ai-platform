@@ -12,6 +12,10 @@ export const agent = async(req, res) => {
             prompt,conversationId
         });
         const response = result.aiResponse;
+        await axios.post(`${process.env.CHAT_SERVICE_URl}/save-message`, {
+            conversationId, role:"assistant", content:response
+
+        })
         return res.status(200).json({ message: "Agent response", response });
         
     } catch (error) {

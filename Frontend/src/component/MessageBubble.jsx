@@ -6,4 +6,4 @@ const MessageBubble = ({role,content}) => {
   )
 }
 
-export default MessageBubble
+export default MessageBubble   741
