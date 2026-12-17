@@ -7,15 +7,14 @@ import {
 } from 'react-icons/hi2'
 
 function ChatInput() {
-  const [message, setMessage] = useState('')
-
   const handleSend = () => {
-    if (!message.trim()) return
+    if (!value.trim()) return
 
-    console.log(message)
-    setMessage('')
+    console.log(value)
+    setValue('')
   }
-
+ 
+  const [value, setValue] = useState('');
   return (
     <div className="w-full px-3 md:px-5 py-4">
       <div className="flex items-center gap-3 bg-[#1c1c1c] border border-white/10 rounded-full px-4 py-2.5 shadow-lg">
@@ -35,8 +34,8 @@ function ChatInput() {
 
         {/* Text Input */}
         <textarea
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
+          value={value.trim()}
+          onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
               e.preventDefault()
@@ -61,12 +60,12 @@ function ChatInput() {
 
           {/* Send Button */}
           <button
-            onClick={handleSend}
-            disabled={!message.trim()}
-            className="w-11 h-11 flex items-center justify-center rounded-full bg-blue-500 hover:bg-blue-400 disabled:bg-slate-600 disabled:cursor-not-allowed text-white transition-all duration-200"
+            // onClick={handleSend}
+            disabled={!value.trim()}
+            className="w-11 h-11 flex items-center justify-center rounded-full bg-blue-500 hover:bg-blue-300 disabled:bg-slate-600 disabled:cursor-not-allowed text-white transition-all duration-200"
             title="Send message"
           >
-            <HiArrowUp size={23} />
+            <HiArrowUp size={18} />
           </button>
 
         </div>
